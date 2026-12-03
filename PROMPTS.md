@@ -34,4 +34,10 @@ The reviewer walkthrough in the README also lists example follow-ups. Automated 
 
 ## Validation and disclosure
 
-I distinguish generated implementation from observed test outcomes. ChatGPT performed the code generation and local checks. This log does not claim that I independently wrote each line or that the full application conversation is reproduced. The hosted model and Cloudflare deployment still require verification. No private employer records, secrets or applicant documents are included in the project.
+I distinguish generated implementation from observed test outcomes. ChatGPT performed the code generation and local checks. This log does not claim that I independently wrote each line or that the full application conversation is reproduced. I record the later hosted deployment and inference checks in the validation report. No private employer records, secrets or applicant documents are included in the project.
+
+## Subsequent remediation directions (summarized, December 3, 2026)
+
+I asked Codex to restore the source from the repository archive, independently audit the Worker, logistics calculations and interface, add regression tests, validate the Cloudflare configuration against current official documentation, run browser and deployment checks, and document actual outcomes. I asked it to limit free-tier usage, preserve the existing prompt disclosure, and distinguish real inference from simulated responses. This is a summary of substantive development directions, not a verbatim transcript.
+
+The original request and some earlier development prompts are omitted, so I cannot establish that this is a complete prompt history or that it satisfies any assignment rule requiring all original prompts. The runtime instructions and example inputs above remain inspectable.

@@ -8,7 +8,13 @@ I wanted to address a familiar operational failure mode: shipment exceptions, in
 
 My objective is to demonstrate the application of logistics reasoning, business intelligence and AI-assisted development to infrastructure operations. I used fictional records, vendors and asset identifiers. This is an independent demonstration, not an integration with Cloudflare's internal systems.
 
-![Dashboard preview rendered with a synthetic offline API fixture](docs/dashboard.png)
+![Dashboard on the deployed application using synthetic records](docs/dashboard.png)
+
+[Mobile screenshot](docs/mobile.png)
+
+## Deployment status
+
+My live demo is available at [logistics-control-tower.cf-ai-logistics-control-tower.workers.dev](https://logistics-control-tower.cf-ai-logistics-control-tower.workers.dev/). I verified HTTPS, actual Workers AI inference, session isolation and a saved note after a browser reload. The demo uses fictional data and a shared daily model-call allowance. See [validation results](docs/TEST_RESULTS.md) for evidence and limitations.
 
 ## Assignment requirements
 
@@ -37,7 +43,7 @@ I chose native Workers and Durable Objects instead of introducing an additional 
 Prerequisites: Node.js 22+, npm, Python 3.10+, and a Cloudflare account with Workers and Workers AI available.
 
 ```sh
-npm install
+npm ci
 npm test
 npm run check:bundle
 npx wrangler login
@@ -52,9 +58,9 @@ Deploy:
 npm run deploy
 ```
 
-Open the `workers.dev` URL printed by Wrangler. No API key is embedded in the browser or repository. The AI binding and both SQLite Durable Object classes are defined in `wrangler.jsonc`. The `migrations` configuration is the supported imperative provisioning syntax. The package declares a Wrangler v4 range; resolve it with `npm install` before deployment. The lockfile could not be generated in the offline development environment; retain the resolved lockfile on first installation.
+Open the `workers.dev` URL printed by Wrangler. No API key is embedded in the browser or repository. The AI binding and both SQLite Durable Object classes are defined in `wrangler.jsonc`. The `migrations` configuration is the supported imperative provisioning syntax. I commit the dependency lockfile and use `npm ci` for reproducible installation. The Worker requires a Cloudflare account with Workers AI and SQLite-backed Durable Objects enabled.
 
-Alternatively, after publishing this repository, connect it to a Worker in the Cloudflare dashboard and configure `npm install` as the build command and `npx wrangler deploy` as the deployment command if prompted. Review the account's usage limits before enabling public access.
+Alternatively, after publishing this repository, connect it to a Worker in the Cloudflare dashboard and configure `npm ci` as the build command and `npx wrangler deploy` as the deployment command if prompted. Review the account's usage limits before enabling public access.
 
 ## Reviewer walkthrough
 
@@ -98,7 +104,7 @@ npm test
 python3 tools/audit_snapshot.py docs/sample-snapshot.json
 ```
 
-The development run passed 21 JavaScript tests and 3 Python tests. The independent audit checked shipment risk, stock recommendations and the operational KPI set. Desktop and mobile UI interactions were exercised in Chromium using an explicitly simulated offline API. These tests do not establish that Cloudflare's hosted runtime or live model inference has been exercised.
+My local run passed 26 JavaScript tests and 6 Python tests. The independent audit checks each calculated shipment, inventory, return and vendor field as well as the headline KPIs. I exercised desktop and mobile UI interactions with a simulated API and with a local HTTP backend using a mock model. A local Wrangler run also checked SQLite persistence across a restart and session isolation. These results do not by themselves establish hosted inference.
 
 Optional browser tests:
 
@@ -109,11 +115,11 @@ python3 test/offline_ui.py
 python3 test/browser_smoke.py
 ```
 
-`offline_ui.py` verifies the real HTML/CSS/JS with a fixture. `browser_smoke.py` connects the browser to a local Node test harness with in-memory storage and an explicitly labeled mock LLM. The full browser-to-server smoke test was blocked by the development browser's navigation policy; the test is provided for rerun. Wrangler installation, bundle validation, actual Durable Object provisioning and live Workers AI verification remain pending because package registry and Cloudflare account access were unavailable in the development environment. See [test results](docs/TEST_RESULTS.md).
+`offline_ui.py` verifies the real HTML/CSS/JS with a fixture. `browser_smoke.py` connects the browser to a local Node test harness with in-memory storage and an explicitly labeled mock LLM. The browser-to-server smoke test uses a local HTTP backend with a mock model. The deployed HTTPS application was also exercised in a browser, and a separate hosted chat request returned a real Workers AI response. These checks and their limits are recorded separately. See [test results](docs/TEST_RESULTS.md).
 
 ## Security and scope
 
-I restricted this demo to synthetic data and read-only AI advice. The browser uses same-origin requests and an HttpOnly, SameSite session cookie, with Secure on HTTPS. All model text is inserted as text rather than HTML. Inputs, status transitions, note length, conversation length and model request volume are bounded. The daily global AI cap defaults to 100 calls, with a per-session cap of 25 calls per rolling day and four per minute. This is not an enterprise authentication or billing control system. For public production use, I would add Cloudflare Access or an equivalent authorization system, abuse controls, expiration/deletion policies and a monitored cost budget. Clearing a browser cookie does not itself delete stored state; use Reset to clear the current session contents. No sensitive data should be entered.
+I restricted this demo to synthetic data and read-only AI advice. The browser uses same-origin requests and an HttpOnly, SameSite session cookie, with Secure on HTTPS. All model text is inserted as text rather than HTML. Inputs, status transitions, note length, conversation length and model request volume are bounded. The global AI cap defaults to 10 calls per UTC day, with a per-session cap of 25 calls per rolling day and four per minute. The API additionally uses an approximate Cloudflare per-address rate limit of 30 requests per minute, which is local to a Cloudflare location and can affect users behind a shared address. A bounded queue limits concurrent session work. These request limits are not a hard spending cap: other applications share account allowances, and paid plans may incur overages. I use a Workers Free account so Cloudflare stops service when free limits are reached. This is not an enterprise authentication or billing control system. For public production use, I would add Cloudflare Access or an equivalent authorization system, abuse controls, expiration/deletion policies and a monitored cost budget. Clearing a browser cookie does not itself delete stored state; use Reset to clear the current session contents. Idle session data is scheduled for deletion after seven days, subject to alarm execution; quota counters are retained separately. No sensitive data should be entered.
 
 ## Project structure
 
@@ -140,4 +146,4 @@ PROMPTS.md              AI-assisted development log and prompt references
 - [Durable Object class exports and migrations](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/)
 - [Workers Static Assets configuration](https://developers.cloudflare.com/workers/static-assets/binding/)
 
-Project by AJ Kiyani, with AI-assisted implementation. No claim of Cloudflare affiliation or production deployment is made.
+Project by AJ Kiyani, with AI-assisted implementation. No claim of Cloudflare affiliation is made.

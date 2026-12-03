@@ -1,0 +1,410 @@
+{
+  "asOf": "2026-12-03",
+  "source": {
+    "version": 1,
+    "createdOn": "2026-12-03",
+    "shipments": [
+      {
+        "id": "SHP-101",
+        "site": "Toronto",
+        "region": "North America",
+        "vendor": "Atlas Hardware",
+        "item": "Edge server kits",
+        "qty": 24,
+        "status": "customs_hold",
+        "eta": "2026-12-06",
+        "required": "2026-12-04",
+        "actual": null
+      },
+      {
+        "id": "SHP-102",
+        "site": "Frankfurt",
+        "region": "Europe",
+        "vendor": "Meridian Freight",
+        "item": "Network switches",
+        "qty": 12,
+        "status": "in_transit",
+        "eta": "2026-12-05",
+        "required": "2026-12-07",
+        "actual": null
+      },
+      {
+        "id": "SHP-103",
+        "site": "Singapore",
+        "region": "Asia Pacific",
+        "vendor": "Atlas Hardware",
+        "item": "Rack assemblies",
+        "qty": 8,
+        "status": "in_transit",
+        "eta": "2026-12-09",
+        "required": "2026-12-06",
+        "actual": null
+      },
+      {
+        "id": "SHP-104",
+        "site": "Toronto",
+        "region": "North America",
+        "vendor": "Meridian Freight",
+        "item": "Optical transceivers",
+        "qty": 80,
+        "status": "delivered",
+        "eta": "2026-12-01",
+        "required": "2026-12-02",
+        "actual": "2026-12-01"
+      },
+      {
+        "id": "SHP-105",
+        "site": "São Paulo",
+        "region": "Latin America",
+        "vendor": "Pacific Components",
+        "item": "Power supply units",
+        "qty": 30,
+        "status": "planned",
+        "eta": "2026-12-08",
+        "required": "2026-12-08",
+        "actual": null
+      },
+      {
+        "id": "SHP-106",
+        "site": "Frankfurt",
+        "region": "Europe",
+        "vendor": "Pacific Components",
+        "item": "Fan modules",
+        "qty": 40,
+        "status": "delivered",
+        "eta": "2026-12-02",
+        "required": "2026-11-30",
+        "actual": "2026-12-02"
+      },
+      {
+        "id": "SHP-107",
+        "site": "Singapore",
+        "region": "Asia Pacific",
+        "vendor": "Meridian Freight",
+        "item": "Fiber modules",
+        "qty": 60,
+        "status": "in_transit",
+        "eta": "2026-12-04",
+        "required": "2026-12-04",
+        "actual": null
+      }
+    ],
+    "inventory": [
+      {
+        "id": "SKU-201",
+        "site": "Toronto",
+        "item": "Power supply unit",
+        "onHand": 18,
+        "reserved": 8,
+        "inbound": 4,
+        "reorderPoint": 20,
+        "dailyDemand": 3,
+        "leadDays": 7
+      },
+      {
+        "id": "SKU-202",
+        "site": "Frankfurt",
+        "item": "Optical transceiver",
+        "onHand": 120,
+        "reserved": 25,
+        "inbound": 30,
+        "reorderPoint": 40,
+        "dailyDemand": 5,
+        "leadDays": 10
+      },
+      {
+        "id": "SKU-203",
+        "site": "Singapore",
+        "item": "Fan module",
+        "onHand": 12,
+        "reserved": 5,
+        "inbound": 0,
+        "reorderPoint": 15,
+        "dailyDemand": 2,
+        "leadDays": 10
+      },
+      {
+        "id": "SKU-204",
+        "site": "São Paulo",
+        "item": "Network switch",
+        "onHand": 26,
+        "reserved": 9,
+        "inbound": 10,
+        "reorderPoint": 18,
+        "dailyDemand": 2,
+        "leadDays": 9
+      }
+    ],
+    "returns": [
+      {
+        "id": "RMA-301",
+        "site": "Toronto",
+        "asset": "DEMO-ASSET-01",
+        "item": "Edge server",
+        "status": "awaiting_rma",
+        "due": "2026-12-04"
+      },
+      {
+        "id": "RMA-302",
+        "site": "Frankfurt",
+        "asset": "DEMO-ASSET-02",
+        "item": "Network switch",
+        "status": "in_transit",
+        "due": "2026-12-02"
+      },
+      {
+        "id": "RMA-303",
+        "site": "Singapore",
+        "asset": "DEMO-ASSET-03",
+        "item": "Power module",
+        "status": "received",
+        "due": "2026-12-05"
+      }
+    ],
+    "messages": [],
+    "notes": [],
+    "reviews": {},
+    "audit": [],
+    "calls": []
+  },
+  "computed": {
+    "asOf": "2026-12-03",
+    "shipments": [
+      {
+        "id": "SHP-101",
+        "site": "Toronto",
+        "region": "North America",
+        "vendor": "Atlas Hardware",
+        "item": "Edge server kits",
+        "qty": 24,
+        "status": "customs_hold",
+        "eta": "2026-12-06",
+        "required": "2026-12-04",
+        "actual": null,
+        "risk": "high",
+        "lateDays": 2,
+        "reason": "Customs hold"
+      },
+      {
+        "id": "SHP-102",
+        "site": "Frankfurt",
+        "region": "Europe",
+        "vendor": "Meridian Freight",
+        "item": "Network switches",
+        "qty": 12,
+        "status": "in_transit",
+        "eta": "2026-12-05",
+        "required": "2026-12-07",
+        "actual": null,
+        "risk": "normal",
+        "lateDays": 0,
+        "reason": "On track"
+      },
+      {
+        "id": "SHP-103",
+        "site": "Singapore",
+        "region": "Asia Pacific",
+        "vendor": "Atlas Hardware",
+        "item": "Rack assemblies",
+        "qty": 8,
+        "status": "in_transit",
+        "eta": "2026-12-09",
+        "required": "2026-12-06",
+        "actual": null,
+        "risk": "high",
+        "lateDays": 3,
+        "reason": "ETA exceeds required date"
+      },
+      {
+        "id": "SHP-104",
+        "site": "Toronto",
+        "region": "North America",
+        "vendor": "Meridian Freight",
+        "item": "Optical transceivers",
+        "qty": 80,
+        "status": "delivered",
+        "eta": "2026-12-01",
+        "required": "2026-12-02",
+        "actual": "2026-12-01",
+        "risk": "closed",
+        "lateDays": 0,
+        "reason": "Delivered"
+      },
+      {
+        "id": "SHP-105",
+        "site": "São Paulo",
+        "region": "Latin America",
+        "vendor": "Pacific Components",
+        "item": "Power supply units",
+        "qty": 30,
+        "status": "planned",
+        "eta": "2026-12-08",
+        "required": "2026-12-08",
+        "actual": null,
+        "risk": "normal",
+        "lateDays": 0,
+        "reason": "On track"
+      },
+      {
+        "id": "SHP-106",
+        "site": "Frankfurt",
+        "region": "Europe",
+        "vendor": "Pacific Components",
+        "item": "Fan modules",
+        "qty": 40,
+        "status": "delivered",
+        "eta": "2026-12-02",
+        "required": "2026-11-30",
+        "actual": "2026-12-02",
+        "risk": "closed",
+        "lateDays": 2,
+        "reason": "Delivered"
+      },
+      {
+        "id": "SHP-107",
+        "site": "Singapore",
+        "region": "Asia Pacific",
+        "vendor": "Meridian Freight",
+        "item": "Fiber modules",
+        "qty": 60,
+        "status": "in_transit",
+        "eta": "2026-12-04",
+        "required": "2026-12-04",
+        "actual": null,
+        "risk": "watch",
+        "lateDays": 0,
+        "reason": "Due within one day"
+      }
+    ],
+    "inventory": [
+      {
+        "id": "SKU-201",
+        "site": "Toronto",
+        "item": "Power supply unit",
+        "onHand": 18,
+        "reserved": 8,
+        "inbound": 4,
+        "reorderPoint": 20,
+        "dailyDemand": 3,
+        "leadDays": 7,
+        "available": 10,
+        "position": 14,
+        "target": 21,
+        "suggestedOrder": 7,
+        "risk": "high"
+      },
+      {
+        "id": "SKU-202",
+        "site": "Frankfurt",
+        "item": "Optical transceiver",
+        "onHand": 120,
+        "reserved": 25,
+        "inbound": 30,
+        "reorderPoint": 40,
+        "dailyDemand": 5,
+        "leadDays": 10,
+        "available": 95,
+        "position": 125,
+        "target": 50,
+        "suggestedOrder": 0,
+        "risk": "normal"
+      },
+      {
+        "id": "SKU-203",
+        "site": "Singapore",
+        "item": "Fan module",
+        "onHand": 12,
+        "reserved": 5,
+        "inbound": 0,
+        "reorderPoint": 15,
+        "dailyDemand": 2,
+        "leadDays": 10,
+        "available": 7,
+        "position": 7,
+        "target": 20,
+        "suggestedOrder": 13,
+        "risk": "high"
+      },
+      {
+        "id": "SKU-204",
+        "site": "São Paulo",
+        "item": "Network switch",
+        "onHand": 26,
+        "reserved": 9,
+        "inbound": 10,
+        "reorderPoint": 18,
+        "dailyDemand": 2,
+        "leadDays": 9,
+        "available": 17,
+        "position": 27,
+        "target": 18,
+        "suggestedOrder": 0,
+        "risk": "high"
+      }
+    ],
+    "returns": [
+      {
+        "id": "RMA-301",
+        "site": "Toronto",
+        "asset": "DEMO-ASSET-01",
+        "item": "Edge server",
+        "status": "awaiting_rma",
+        "due": "2026-12-04",
+        "risk": "watch"
+      },
+      {
+        "id": "RMA-302",
+        "site": "Frankfurt",
+        "asset": "DEMO-ASSET-02",
+        "item": "Network switch",
+        "status": "in_transit",
+        "due": "2026-12-02",
+        "risk": "high"
+      },
+      {
+        "id": "RMA-303",
+        "site": "Singapore",
+        "asset": "DEMO-ASSET-03",
+        "item": "Power module",
+        "status": "received",
+        "due": "2026-12-05",
+        "risk": "normal"
+      }
+    ],
+    "vendors": [
+      {
+        "vendor": "Atlas Hardware",
+        "open": 2,
+        "highRisk": 2,
+        "delivered": 0,
+        "onTime": 0,
+        "onTimePct": null
+      },
+      {
+        "vendor": "Meridian Freight",
+        "open": 2,
+        "highRisk": 0,
+        "delivered": 1,
+        "onTime": 1,
+        "onTimePct": 100
+      },
+      {
+        "vendor": "Pacific Components",
+        "open": 1,
+        "highRisk": 0,
+        "delivered": 1,
+        "onTime": 0,
+        "onTimePct": 0
+      }
+    ],
+    "metrics": {
+      "openShipments": 5,
+      "highRiskShipments": 2,
+      "stockAlerts": 3,
+      "openReturns": 3,
+      "overdueReturns": 1,
+      "onTimePct": 50,
+      "deliveryCount": 2
+    }
+  }
+}

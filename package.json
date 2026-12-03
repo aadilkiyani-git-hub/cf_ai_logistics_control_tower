@@ -1,0 +1,9 @@
+{
+  "name": "cf_ai_logistics_control_tower",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {"dev": "wrangler dev", "deploy": "wrangler deploy", "check:bundle": "wrangler deploy --dry-run", "test": "node --test test/*.test.mjs && python -m unittest discover -s test -p \"test_*.py\"", "fixture": "node tools/export-fixture.mjs"},
+  "devDependencies": {"wrangler": "^4.0.0"}
+}
