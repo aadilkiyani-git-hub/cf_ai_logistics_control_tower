@@ -1,12 +1,12 @@
 # Execution tracker
 
-I track acceptance against observed evidence. Updated December 3, 2026. Remaining effort estimates depend on external service availability.
+I track acceptance against observed evidence. Updated December 3, 2026. Remaining estimates depend on external input.
 
 | Phase | Status | Completed | Outstanding and acceptance criteria | Estimated remaining effort |
 |---|---|---|---|---|
-| 1. Restore repository | In progress | Cloned existing public repository; restored all 26 archive entries, including hidden files; generated lockfile. | Remove verified duplicates, push and independently inspect `main`. | 15–30 minutes |
-| 2. Audit and correct | In progress | Reviewed domain, session, security and UI; corrected limits, retention, queue, recovery and filter defects; expanded independent audit. | Complete hosted behavior checks and resolve material failures. | 30–90 minutes |
-| 3. Test and CI | In progress | Local unit, Python, bundle, local Worker and desktop/mobile browser checks passed. | Push and verify GitHub Actions on the final commit. | 15–45 minutes plus CI |
-| 4. Deploy | In progress | Deployed on the reported Free plan; verified HTTPS, real inference, reload persistence, isolation and responsive browser. | Recheck deployment after final changes; production eviction was not forced. | 10–20 minutes |
-| 5. Documentation | In progress | Preserved prior summarized prompt history and disclosed its omissions; updated design and local test evidence. | Record final CI and review outcomes after push. | 20–40 minutes |
-| 6. Independent QA | Pending | Local domain, security, UI and Python reviews completed. | Reassess final repository and hosted evidence; record actual limitations and readiness. | 30–60 minutes |
+| 1. Restore repository | Complete | Restored and pushed the public source, hidden files and lockfile; removed duplicate archive and image from the current tree. | Prior commits still contain the original archive; history was not rewritten. | None for current tree |
+| 2. Audit and correct | Complete for demo | Reviewed domain, coordination, security and UI; corrected identified defects and expanded the independent calculation audit. | A production application would need stronger identity, abuse controls and integration validation. | Not estimated |
+| 3. Test and CI | Complete for recorded revision | Local tests, independent audit, browser and local Worker checks passed; [Actions run 47193110515](https://github.com/aadilkiyani-git-hub/cf_ai_logistics_control_tower/actions/runs/47193110515) passed on `0003bb5`. | A later documentation commit triggers its own CI run; check its status on GitHub. | CI runtime |
+| 4. Deploy | Complete for demonstration | Deployed on the reported Free plan; verified HTTPS, real inference, reload persistence, isolation and responsive browser. | Forced production object eviction and extended availability were not tested. | Not estimated |
+| 5. Documentation | Partially complete | Added live URL, screenshots, design, validation and prompt-history disclosure. | The original development request was omitted before this remediation and is unavailable here, so full prompt-history compliance cannot be established. | Depends on recovering the original prompt |
+| 6. Independent QA | Complete with limitations | Reviewed source and live evidence; documented reviewer assessments and residual risks. | Scores remain below the requested 9.5/10; I cannot verify complete prompt history or claim a formal production security review. | Depends on missing history and further evaluation |
