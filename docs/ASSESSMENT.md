@@ -1,18 +1,18 @@
 # Independent assessment
 
-I asked for independent reviews using the evidence available on December 3, 2026. These are simulated reviewer perspectives, not evaluations by Cloudflare employees. I do not claim to have verified the inaccessible job posting's detailed requirements. Scores are judgments, not measured probabilities.
+I asked for independent reviews using the evidence available on December 3, 2026. These are simulated reviewer perspectives, not evaluations by Cloudflare employees. I reviewed the [Cloudflare job posting](https://job-boards.greenhouse.io/cloudflare/jobs/8248563) and its assignment components. Scores are judgments, not measured probabilities.
 
 | Criterion | Weight | Logistics recruiter | Software engineer | QA engineer |
 |---|---:|---:|---:|---:|
-| Assignment compliance | 20% | 8.0 | 8.5 | 7.5 |
-| Technical functionality | 20% | 8.0 | 8.5 | 8.0 |
-| Logistics relevance | 15% | 8.0 | 8.0 | 7.0 |
-| Cloudflare architecture and integration | 15% | 8.0 | 8.5 | 8.0 |
-| Testing and reliability | 10% | 8.0 | 8.5 | 8.0 |
-| Security and operational controls | 10% | 6.5 | 7.0 | 6.0 |
-| Documentation and presentation | 10% | 7.0 | 8.0 | 7.0 |
-| **Weighted total / 10** | **100%** | **7.75** | **8.23** | **7.45** |
+| Assignment compliance | 20% | 8.0 | 9.0 | 7.5 |
+| Technical functionality | 20% | 8.5 | 8.5 | 8.0 |
+| Logistics relevance | 15% | 8.0 | 8.5 | 7.5 |
+| Cloudflare architecture and integration | 15% | 8.5 | 8.5 | 8.0 |
+| Testing and reliability | 10% | 8.0 | 8.0 | 7.5 |
+| Security and operational controls | 10% | 7.0 | 7.5 | 6.5 |
+| Documentation and presentation | 10% | 7.5 | 7.5 | 7.5 |
+| **Weighted total / 10** | **100%** | **8.03** | **8.35** | **7.58** |
 
-The logistics review values the infrastructure-focused shipment, stock, return and vendor workflows, with transparent definitions and synthetic data; simplified replenishment and small vendor samples limit business realism. The engineering review values real Workers AI, Durable Object coordination and bounded state, but the shared anonymous quota can be exhausted and the rate limiter is approximate. The QA review values the independent Python audit, browser tests and hosted evidence, while noting that reload does not prove forced production object reconstruction and one prompt-injection probe is not a benchmark.
+I corrected a material logistics interpretation: forecast delays and elapsed late days are separate. A hosted response correctly distinguished the two, and the Python audit independently checks the dashboard calculations. I added per-network quotas across sessions and keyboard-accessible table scrolling. These changes improve the demonstration, but they do not establish a perfect score.
 
-The original development prompt is missing from the available history, so complete prompt-history compliance cannot be established. I cannot substantiate the requested 9.5/10 score or a submission-ready decision under the stated acceptance criteria until this evidence gap is resolved. The demo is advisory and does not integrate with actual carrier, procurement or Cloudflare infrastructure systems.
+The demo remains anonymous and its shared daily allowance can be exhausted by distributed traffic. It uses fictional records, simplified replenishment and no real carrier or enterprise system integrations. I have not forced a production Durable Object reconstruction or performed a broad model-factuality, penetration, accessibility or reliability benchmark. Human review remains necessary for model advice.

@@ -11,6 +11,6 @@
     { "name": "QUOTA", "class_name": "ModelQuota" }
   ] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LogisticsSession", "ModelQuota"] }],
-  "vars": { "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "DAILY_MODEL_LIMIT": "10" },
+  "vars": { "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "DAILY_MODEL_LIMIT": "10", "DAILY_ADDRESS_LIMIT": "3" },
   "observability": { "enabled": true }
 }

@@ -18,16 +18,19 @@ def calculate(source, as_of):
         required = date.fromisoformat(row['required'])
         if row['status'] == 'delivered':
             late_days = max(0, (date.fromisoformat(row['actual']) - required).days)
+            projected_late_days = None
             risk, reason = 'closed', 'Delivered'
         else:
-            late_days = max(0, (date.fromisoformat(row['eta']) - required).days, (today - required).days)
-            risk = ('high' if row['status'] == 'customs_hold' or late_days > 0
+            late_days = max(0, (today - required).days)
+            projected_late_days = max(0, (date.fromisoformat(row['eta']) - required).days)
+            risk = ('high' if row['status'] == 'customs_hold' or late_days > 0 or projected_late_days > 0
                     else 'watch' if (required - today).days <= 1 else 'normal')
             reason = ('Customs hold' if row['status'] == 'customs_hold'
                       else 'Required date passed' if today > required
-                      else 'ETA exceeds required date' if late_days > 0
+                      else 'ETA exceeds required date' if projected_late_days > 0
                       else 'Due within one day' if risk == 'watch' else 'On track')
-        shipments.append({**row, 'risk': risk, 'lateDays': late_days, 'reason': reason})
+        shipments.append({**row, 'risk': risk, 'lateDays': late_days,
+                          'projectedLateDays': projected_late_days, 'reason': reason})
 
     inventory = []
     for row in source['inventory']:

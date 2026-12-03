@@ -6,7 +6,7 @@ AI-assisted infrastructure logistics | Cloudflare Workers · Workers AI · Durab
 
 I wanted to address a familiar operational failure mode: shipment exceptions, inventory shortages, vendor delivery performance and returns often sit in separate reports. A logistics operator must reconcile them before deciding what needs attention. My project combines those records into a single workspace and gives the operator an AI copilot that uses the same operational facts.
 
-My objective is to demonstrate the application of logistics reasoning, business intelligence and AI-assisted development to infrastructure operations. I used fictional records, vendors and asset identifiers. This is an independent demonstration, not an integration with Cloudflare's internal systems.
+My objective is to demonstrate the application of logistics reasoning, business intelligence and AI-assisted development to infrastructure operations. The [Logistics Operations Specialist posting](https://job-boards.greenhouse.io/cloudflare/jobs/8248563) emphasizes hardware distribution, data center expansion and renewal, reverse logistics, spare parts, and coordination with logistics partners. My demo brings those workflows into one fictional operational view and uses Python to independently check its calculations. It does not connect to Cloudflare systems or perform external logistics actions.
 
 ![Dashboard on the deployed application using synthetic records](docs/dashboard.png)
 
@@ -21,7 +21,7 @@ My live demo is available at [logistics-control-tower.cf-ai-logistics-control-to
 | Requirement | My implementation | Source |
 |---|---|---|
 | LLM | Llama 3.3 70B via the Workers AI binding. Real inference path, no hard-coded production answers. | `src/session.mjs`, `wrangler.jsonc` |
-| Workflow / coordination | Worker routes requests; per-session Durable Object serializes state changes, builds model context, checks quota, calls the model and saves successful turns. A second Durable Object coordinates the global inference budget. | `src/worker.mjs`, `src/router.mjs`, `src/session.mjs` |
+| Workflow / coordination | Worker routes requests; per-session Durable Object serializes state changes, builds model context, checks quota, calls the model and saves successful turns. A separate Durable Object class coordinates the global and per-network inference quotas. | `src/worker.mjs`, `src/router.mjs`, `src/session.mjs` |
 | User input | Responsive browser chat, quick prompts, record selection, operator notes and confirmed status updates. Workers Static Assets serves the interface. | `public/` |
 | Memory / state | SQLite-backed Durable Object key-value storage persists conversation, context notes, review flags, status changes and audit history across requests and object reconstruction. | `src/session.mjs`, `wrangler.jsonc` |
 | AI-assisted coding | I used ChatGPT to generate and validate the project. The development log and runtime prompts are in `PROMPTS.md`. | `PROMPTS.md` |
@@ -30,7 +30,7 @@ I chose native Workers and Durable Objects instead of introducing an additional 
 
 ## What the application does
 
-- Shipment exceptions: classify customs holds, missed required dates and late ETAs, then generate a proposed triage plan.
+- Shipment exceptions: classify customs holds, elapsed overdue days and forecast ETA delays separately, then generate a proposed triage plan.
 - Spare parts: calculate available stock, inventory position and a suggested replenishment quantity. A low-stock alert remains visible even when inbound inventory covers the calculated target.
 - Reverse logistics: track RMA stages, overdue cases, and explicitly confirmed status changes.
 - Vendor scorecard: report open shipments, high-risk exceptions and actual on-time delivery. Show N/A when no delivery denominator exists.
@@ -92,7 +92,7 @@ flowchart TD
   W --> B
 ```
 
-The Worker assigns an opaque 256-bit session cookie. Every chat request follows a serialized sequence: validate input, reserve session and global quota, compute the latest operational snapshot, assemble bounded context, invoke Workers AI and persist the completed turn. Model failures are surfaced as errors, not replaced by fictional AI replies. Explicit operator actions are validated by the deterministic domain module, independent of model output.
+The Worker assigns an opaque 256-bit session cookie. Every chat request follows a serialized sequence: validate input, reserve session, network and global quotas, compute the latest operational snapshot, assemble bounded context, invoke Workers AI and persist the completed turn. Model failures are surfaced as errors, not replaced by fictional AI replies. Explicit operator actions are validated by the deterministic domain module, independent of model output.
 
 See [design notes](docs/ARCHITECTURE.md) for metric definitions, boundaries and trade-offs.
 
@@ -104,7 +104,7 @@ npm test
 python3 tools/audit_snapshot.py docs/sample-snapshot.json
 ```
 
-My local run passed 26 JavaScript tests and 6 Python tests. The independent audit checks each calculated shipment, inventory, return and vendor field as well as the headline KPIs. I exercised desktop and mobile UI interactions with a simulated API and with a local HTTP backend using a mock model. A local Wrangler run also checked SQLite persistence across a restart and session isolation. These results do not by themselves establish hosted inference.
+My local run passed 32 JavaScript tests and 7 Python tests. The independent audit checks each calculated shipment, inventory, return and vendor field as well as the headline KPIs. I exercised desktop and mobile UI interactions with a simulated API and with a local HTTP backend using a mock model. A local Wrangler run also checked SQLite persistence across a restart and session isolation. These results do not by themselves establish hosted inference.
 
 Optional browser tests:
 
@@ -119,7 +119,7 @@ python3 test/browser_smoke.py
 
 ## Security and scope
 
-I restricted this demo to synthetic data and read-only AI advice. The browser uses same-origin requests and an HttpOnly, SameSite session cookie, with Secure on HTTPS. All model text is inserted as text rather than HTML. Inputs, status transitions, note length, conversation length and model request volume are bounded. The global AI cap defaults to 10 calls per UTC day, with a per-session cap of 25 calls per rolling day and four per minute. The API additionally uses an approximate Cloudflare per-address rate limit of 30 requests per minute, which is local to a Cloudflare location and can affect users behind a shared address. A bounded queue limits concurrent session work. These request limits are not a hard spending cap: other applications share account allowances, and paid plans may incur overages. I use a Workers Free account so Cloudflare stops service when free limits are reached. This is not an enterprise authentication or billing control system. For public production use, I would add Cloudflare Access or an equivalent authorization system, abuse controls, expiration/deletion policies and a monitored cost budget. Clearing a browser cookie does not itself delete stored state; use Reset to clear the current session contents. Idle session data is scheduled for deletion after seven days, subject to alarm execution; quota counters are retained separately. No sensitive data should be entered.
+I restricted this demo to synthetic data and read-only AI advice. The browser uses same-origin requests and an HttpOnly, SameSite session cookie, with Secure on HTTPS. All model text is inserted as text rather than HTML. Inputs, status transitions, note length, conversation length and model request volume are bounded. The global AI cap defaults to 10 calls per UTC day, with an additional three calls per network address per UTC day and a per-session cap of 25 calls per rolling day and four per minute. Network quota object names use keyed daily pseudonyms; shared networks share the allowance and Cloudflare still processes network addresses. The API additionally uses an approximate Cloudflare per-address rate limit of 30 requests per minute, which is local to a Cloudflare location and can affect users behind a shared address. A bounded queue limits concurrent session work. These request limits are not a hard spending cap: other applications share account allowances, and paid plans may incur overages. I use a Workers Free account so Cloudflare stops service when free limits are reached. This is not an enterprise authentication or billing control system. For public production use, I would add Cloudflare Access or an equivalent authorization system, abuse controls, expiration/deletion policies and a monitored cost budget. Clearing a browser cookie does not itself delete stored state; use Reset to clear the current session contents. Idle session data is scheduled for deletion after seven days, subject to alarm execution; quota counters are retained separately. No sensitive data should be entered.
 
 ## Project structure
 

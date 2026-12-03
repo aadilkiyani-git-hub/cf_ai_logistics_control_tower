@@ -182,7 +182,8 @@
         "required": "2026-12-04",
         "actual": null,
         "risk": "high",
-        "lateDays": 2,
+        "lateDays": 0,
+        "projectedLateDays": 2,
         "reason": "Customs hold"
       },
       {
@@ -198,6 +199,7 @@
         "actual": null,
         "risk": "normal",
         "lateDays": 0,
+        "projectedLateDays": 0,
         "reason": "On track"
       },
       {
@@ -212,7 +214,8 @@
         "required": "2026-12-06",
         "actual": null,
         "risk": "high",
-        "lateDays": 3,
+        "lateDays": 0,
+        "projectedLateDays": 3,
         "reason": "ETA exceeds required date"
       },
       {
@@ -228,6 +231,7 @@
         "actual": "2026-12-01",
         "risk": "closed",
         "lateDays": 0,
+        "projectedLateDays": null,
         "reason": "Delivered"
       },
       {
@@ -243,6 +247,7 @@
         "actual": null,
         "risk": "normal",
         "lateDays": 0,
+        "projectedLateDays": 0,
         "reason": "On track"
       },
       {
@@ -258,6 +263,7 @@
         "actual": "2026-12-02",
         "risk": "closed",
         "lateDays": 2,
+        "projectedLateDays": null,
         "reason": "Delivered"
       },
       {
@@ -273,6 +279,7 @@
         "actual": null,
         "risk": "watch",
         "lateDays": 0,
+        "projectedLateDays": 0,
         "reason": "Due within one day"
       }
     ],

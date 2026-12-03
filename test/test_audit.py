@@ -27,7 +27,7 @@ class TestAudit(unittest.TestCase):
 
     def test_detects_corruption_in_every_dashboard_section(self):
         # A correct aggregate can conceal a bad per-record or vendor calculation.
-        mutations = [('shipments', 0, 'lateDays', 999), ('shipments', 0, 'reason', 'On track'),
+        mutations = [('shipments', 0, 'lateDays', 999), ('shipments', 0, 'projectedLateDays', 999), ('shipments', 0, 'reason', 'On track'),
                      ('inventory', 0, 'available', 999), ('inventory', 0, 'position', 999),
                      ('inventory', 0, 'target', 999), ('inventory', 0, 'suggestedOrder', 999),
                      ('inventory', 0, 'risk', 'normal'), ('returns', 0, 'risk', 'closed'),
@@ -52,6 +52,15 @@ class TestAudit(unittest.TestCase):
         self.assertEqual(calculated['inventory'][0]['risk'], 'watch')
         self.assertEqual(calculated['inventory'][0]['suggestedOrder'], 0)
         self.assertEqual(calculated['returns'][0]['risk'], 'closed')
+
+    def test_projected_and_elapsed_lateness_are_distinct(self):
+        source = deepcopy(self.data['source'])
+        future = calculate(source, '2026-12-03')['shipments'][2]
+        self.assertEqual((future['lateDays'], future['projectedLateDays']), (0, 3))
+        overdue = calculate(source, '2026-12-08')['shipments'][2]
+        self.assertEqual((overdue['lateDays'], overdue['projectedLateDays']), (2, 3))
+        delivered = calculate(source, '2026-12-03')['shipments'][5]
+        self.assertEqual((delivered['lateDays'], delivered['projectedLateDays']), (2, None))
 
     def test_independent_audit_of_changed_worker_scenarios(self):
         # Compare independently calculated values with fresh JS output, not only

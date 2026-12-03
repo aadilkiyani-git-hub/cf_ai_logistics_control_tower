@@ -28,14 +28,23 @@ try:
         page.goto(base)
         expect(page.get_by_text('Open shipments', exact=True)).to_be_visible()
         expect(page.locator('#metrics .value').first).to_have_text('5')
+        expect(page.locator('#quota-help')).to_be_visible()
+        expect(page.get_by_label('Ask the copilot')).to_have_accessible_description('AI requests: up to 3 per network and 10 shared across the demo per UTC day. Failed inference attempts count.')
         if os.environ.get('CAPTURE_SCREENSHOTS'):
             page.screenshot(path=str(ROOT / 'docs/dashboard.png'), full_page=True)
+        page.get_by_role('button', name='SHP-103', exact=True).click()
+        expect(page.locator('#detail')).to_contain_text('ETA forecast 3 day(s) late')
+        expect(page.locator('#detail')).not_to_contain_text('day(s) overdue')
+        page.get_by_role('button', name='SHP-106', exact=True).click()
+        expect(page.locator('#detail')).to_contain_text('2 day(s) delivered late')
         # Record selection is operable with a keyboard.
         page.get_by_role('button', name='SHP-101', exact=True).focus()
         page.keyboard.press('Enter')
         expect(page.locator('#detail')).to_contain_text('SHP-101')
         page.get_by_role('button', name='Acknowledge review').click()
         expect(page.get_by_role('button', name='Reopen review')).to_be_visible()
+        expect(page.locator('#detail')).to_be_focused()
+        expect(page.get_by_role('table', name='Shipments')).to_be_visible()
         page.reload()
         page.get_by_role('button', name='SHP-101', exact=True).click()
         expect(page.get_by_role('button', name='Reopen review')).to_be_visible()
@@ -91,6 +100,11 @@ try:
         mobile.goto(base)
         expect(mobile.get_by_role('button', name='SHP-101')).to_be_visible()
         assert mobile.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'Mobile horizontal overflow'
+        expect(mobile.locator('#table-scroll-cue')).to_be_visible()
+        expect(mobile.locator('#quota-help')).to_be_visible()
+        mobile.get_by_role('region', name='Operational records table').focus()
+        mobile.keyboard.press('ArrowRight')
+        mobile.wait_for_function("document.querySelector('#records').scrollLeft > 0")
         if os.environ.get('CAPTURE_SCREENSHOTS'):
             mobile.screenshot(path=str(ROOT / 'docs/mobile.png'), full_page=True)
         assert not errors, errors

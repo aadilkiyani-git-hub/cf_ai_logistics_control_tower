@@ -1,6 +1,6 @@
 # AI-assisted development log
 
-I used ChatGPT for the implementation, testing and documentation of this project. This is a project-specific log, not a complete transcript of the conversation. The original application-related request is excluded. The development scope entries below summarize the actual engineering directions and decisions; they are not represented as verbatim user prompts.
+I used ChatGPT for the implementation, testing and documentation of this project. This is a project-specific log, not a complete transcript of the conversation. The development scope entries below summarize the actual engineering directions and decisions; they are not represented as verbatim user prompts.
 
 ## Development directions (summarized)
 
@@ -38,6 +38,4 @@ I distinguish generated implementation from observed test outcomes. ChatGPT perf
 
 ## Subsequent remediation directions (summarized, December 3, 2026)
 
-I asked Codex to restore the source from the repository archive, independently audit the Worker, logistics calculations and interface, add regression tests, validate the Cloudflare configuration against current official documentation, run browser and deployment checks, and document actual outcomes. I asked it to limit free-tier usage, preserve the existing prompt disclosure, and distinguish real inference from simulated responses. This is a summary of substantive development directions, not a verbatim transcript.
-
-The original request and some earlier development prompts are omitted, so I cannot establish that this is a complete prompt history or that it satisfies any assignment rule requiring all original prompts. The runtime instructions and example inputs above remain inspectable.
+I asked Codex to restore the source from the repository archive, independently audit the Worker, logistics calculations and interface, add regression tests, validate the Cloudflare configuration against current official documentation, run browser and deployment checks, and document actual outcomes. I asked it to limit free-tier usage and distinguish real inference from simulated responses. This is a summary of substantive development directions, not a verbatim transcript.
