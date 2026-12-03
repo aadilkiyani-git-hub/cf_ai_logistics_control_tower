@@ -17,4 +17,6 @@ I ran these checks on December 3, 2026. All data and vendors are fictional.
 | Secure transport | The new hostname initially failed TLS; it later became reachable, with cause unconfirmed. A public HTTP request now returns 308 to HTTPS after a redirect fix. HTTPS responses include the application security headers. |
 | Hosted browser and screenshots | Chromium desktop and mobile loaded the actual HTTPS app, verified interaction, reload, isolation and responsive width. `docs/dashboard.png` and `docs/mobile.png` were captured from the deployed application with synthetic data. No hosted AI response is shown in those screenshots. |
 
+The subsequent [run 47196905146](https://github.com/aadilkiyani-git-hub/cf_ai_logistics_control_tower/actions/runs/47196905146) failed in the Linux browser smoke test because the test used a string expression blocked by the Content Security Policy. I replaced it with an auto-retrying property assertion without changing the policy; check the latest Actions run for the result.
+
 Service tests use an in-memory adapter and mock model responses. Local Wrangler storage is not evidence of Cloudflare production storage durability. The current screenshots show the hosted dashboard and synthetic records; they do not demonstrate a model response. No adversarial model benchmark or forced production Durable Object eviction was performed.

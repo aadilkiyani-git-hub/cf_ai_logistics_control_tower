@@ -104,7 +104,7 @@ try:
         expect(mobile.locator('#quota-help')).to_be_visible()
         mobile.get_by_role('region', name='Operational records table').focus()
         mobile.keyboard.press('ArrowRight')
-        mobile.wait_for_function("document.querySelector('#records').scrollLeft > 0")
+        expect(mobile.locator('#records')).not_to_have_js_property('scrollLeft', 0)
         if os.environ.get('CAPTURE_SCREENSHOTS'):
             mobile.screenshot(path=str(ROOT / 'docs/mobile.png'), full_page=True)
         assert not errors, errors
